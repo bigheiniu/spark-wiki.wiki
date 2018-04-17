@@ -20,12 +20,13 @@
     Int ans = rdd2.count() 
  
 ```
-   
 
-     如果想继续了解 shuffle, RDD 之间的宽依赖, 窄依赖; 以及目前 Spark 官方推荐的 [dataframe](https://spark.apache.org/docs/latest/sql-programming-guide.html) 请移步 [spark](https://spark.apache.org/docs/latest/rdd-programming-guide.html) 官方. 或等待下一步更新.
-     下一步介绍 DAG(有向无环图) 的概念, 如果你有使用过 tensorflow, spark 的 dag 和它差不多, 运算并不是马上执行, 而是将运算存储在有向图中, 等待之前提到的 action 动作才执行. 
-   ![DAG imagine](https://camo.githubusercontent.com/78dde5b8adba7e9a5c8125bd0ea16a03275b1c0f/687474703a2f2f6465762e736f727461626c652e636f6d2f696d616765732f737061726b2d7265706172746974696f6e2f7265706172746974696f6e5f4441472e706e67)
-    __DAG__ 优势在于, spark 内部的引擎会针对用户设计的运算图做一些优化. 可以理解为你输入
+  如果想继续了解 shuffle, RDD 之间的宽依赖, 窄依赖; 以及目前 Spark 官方推荐的 [dataframe](https://spark.apache.org/docs/latest/sql-programming-guide.html) 请移步 [spark](https://spark.apache.org/docs/latest/rdd-programming-guide.html) 官方. 或等待下一步更新.
+  下一步介绍 DAG(有向无环图) 的概念, 如果你有使用过 tensorflow, spark 的 dag 和它差不多, 运算并不是马上执行, 而是将运算存储在有向图中, 等待之前提到的 action 动作才执行. 
+   
+  ![DAG imagine](https://camo.githubusercontent.com/78dde5b8adba7e9a5c8125bd0ea16a03275b1c0f/687474703a2f2f6465762e736f727461626c652e636f6d2f696d616765732f737061726b2d7265706172746974696f6e2f7265706172746974696f6e5f4441472e706e67)
+    
+   __DAG__ 优势在于, spark 内部的引擎会针对用户设计的运算图做一些优化. 可以理解为你输入
 
 
 ``` scala
@@ -35,5 +36,5 @@
     // spark 会先存储你想要的计算操作, 然后针对计算顺序做一些调整
       (1 + 2) * 4
 ```
-    因为这样, 相比于 hadoop 的 MapReduce, 他能有一个大局观, 知道要进行哪些操作, 并且针对这些操作组合进行优化.
-    第一章关于 spark 超简入门结束了, 重点是 "大数据通过 rdd 分成很多小块去执行", 和"操作记录在 dag 中, 在 action 类型的操作才会执行"; 在下一章中将会介绍 spark 青云的资源申请, 登陆端口配置, 运行程序, 资源销毁.
+  因为这样, 相比于 hadoop 的 MapReduce, 他能有一个大局观, 知道要进行哪些操作, 并且针对这些操作组合进行优化.
+  第一章关于 spark 超简入门结束了, 重点是 "大数据通过 rdd 分成很多小块去执行", 和"操作记录在 dag 中, 在 action 类型的操作才会执行"; 在下一章中将会介绍 spark 青云的资源申请, 登陆端口配置, 运行程序, 资源销毁.
